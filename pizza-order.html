@@ -1,0 +1,286 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ru" lang="ru">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Заказ пиццы</title>
+    <link rel="stylesheet" type="text/css" href="reset.css" />
+    <link rel="stylesheet" type="text/css" href="typography.css" />
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <style type="text/css">
+        .pizza-page {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 6px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .pizza-page h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .pizza-page .subtitle {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .pizza-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        .pizza-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 16px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .pizza-card:hover {
+            border-color: #c0392b;
+            background: #fff8f8;
+        }
+        .pizza-card.selected {
+            border-color: #c0392b;
+            background: #fff0f0;
+        }
+        .pizza-card .pizza-name {
+            font-weight: bold;
+            font-size: 15px;
+            color: #222;
+            margin-bottom: 4px;
+        }
+        .pizza-card .pizza-desc {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+        .pizza-card .pizza-price {
+            font-weight: bold;
+            color: #c0392b;
+            font-size: 15px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #444;
+            font-size: 13px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+            color: #333;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #c0392b;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .btn-order {
+            background: #c0392b;
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            letter-spacing: 0.5px;
+        }
+        .btn-order:hover {
+            background: #a93226;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 14px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .order-summary {
+            background: #f9f9f9;
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: #555;
+        }
+        .order-summary .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+        .order-summary .summary-total {
+            font-weight: bold;
+            font-size: 16px;
+            color: #222;
+            border-top: 1px solid #ddd;
+            padding-top: 8px;
+            margin-top: 8px;
+        }
+        .success-msg {
+            display: none;
+            background: #e8f5e9;
+            border: 1px solid #81c784;
+            border-radius: 4px;
+            padding: 20px;
+            text-align: center;
+            color: #2e7d32;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .theme-color { color: #c0392b; }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <div id="container">
+            <div id="bg-container">
+                <div id="top-bg"></div>
+                <div class="pizza-page">
+                    <h1><span class="theme-color">Заказ</span> пиццы</h1>
+                    <p class="subtitle">Выберите пиццу — доставим прямо к вашему столику</p>
+
+                    <div class="section-title">Выберите пиццу</div>
+                    <div class="pizza-grid">
+                        <div class="pizza-card" onclick="selectPizza(this, 'Маргарита', 1800)">
+                            <div class="pizza-name">🍕 Маргарита</div>
+                            <div class="pizza-desc">Томатный соус, моцарелла, базилик</div>
+                            <div class="pizza-price">1 800 ₸</div>
+                        </div>
+                        <div class="pizza-card" onclick="selectPizza(this, 'Пепперони', 2200)">
+                            <div class="pizza-name">🌶 Пепперони</div>
+                            <div class="pizza-desc">Острая салями, томатный соус, сыр</div>
+                            <div class="pizza-price">2 200 ₸</div>
+                        </div>
+                        <div class="pizza-card" onclick="selectPizza(this, 'Четыре сыра', 2400)">
+                            <div class="pizza-name">🧀 Четыре сыра</div>
+                            <div class="pizza-desc">Моцарелла, пармезан, горгонзола, чеддер</div>
+                            <div class="pizza-price">2 400 ₸</div>
+                        </div>
+                        <div class="pizza-card" onclick="selectPizza(this, 'Гавайская', 2100)">
+                            <div class="pizza-name">🍍 Гавайская</div>
+                            <div class="pizza-desc">Курица, ананас, моцарелла, томатный соус</div>
+                            <div class="pizza-price">2 100 ₸</div>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Детали заказа</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Номер столика</label>
+                            <input type="number" id="table-number" placeholder="Например: 5" min="1" max="50" />
+                        </div>
+                        <div class="form-group">
+                            <label>Количество</label>
+                            <select id="quantity" onchange="updateSummary()">
+                                <option value="1">1 шт</option>
+                                <option value="2">2 шт</option>
+                                <option value="3">3 шт</option>
+                                <option value="4">4 шт</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Размер пиццы</label>
+                        <select id="size" onchange="updateSummary()">
+                            <option value="small">Маленькая (25 см)</option>
+                            <option value="medium" selected>Средняя (30 см) +200 ₸</option>
+                            <option value="large">Большая (35 см) +500 ₸</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Комментарий к заказу</label>
+                        <textarea id="comment" rows="2" placeholder="Доп. пожелания: без лука, острее и т.д."></textarea>
+                    </div>
+
+                    <div class="section-title">Итог</div>
+                    <div class="order-summary">
+                        <div class="summary-row">
+                            <span id="summary-pizza">Пицца не выбрана</span>
+                            <span id="summary-price">—</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Итого</span>
+                            <span id="summary-total">—</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-order" onclick="placeOrder()">Заказать к столику</button>
+
+                    <div class="success-msg" id="success-msg">
+                        ✅ Заказ принят! Ваша пицца будет доставлена к столику в течение 15–20 минут.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        var selectedPizza = null;
+        var selectedPrice = 0;
+
+        function selectPizza(el, name, price) {
+            var cards = document.querySelectorAll('.pizza-card');
+            for (var i = 0; i < cards.length; i++) {
+                cards[i].className = 'pizza-card';
+            }
+            el.className = 'pizza-card selected';
+            selectedPizza = name;
+            selectedPrice = price;
+            updateSummary();
+        }
+
+        function getSizeExtra() {
+            var size = document.getElementById('size').value;
+            if (size === 'medium') return 200;
+            if (size === 'large') return 500;
+            return 0;
+        }
+
+        function updateSummary() {
+            if (!selectedPizza) return;
+            var qty = parseInt(document.getElementById('quantity').value);
+            var total = (selectedPrice + getSizeExtra()) * qty;
+            document.getElementById('summary-pizza').textContent = selectedPizza + ' x' + qty;
+            document.getElementById('summary-price').textContent = formatPrice(selectedPrice + getSizeExtra()) + ' x' + qty;
+            document.getElementById('summary-total').textContent = formatPrice(total);
+        }
+
+        function formatPrice(n) {
+            return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+        }
+
+        function placeOrder() {
+            if (!selectedPizza) {
+                alert('Пожалуйста, выберите пиццу.');
+                return;
+            }
+            var table = document.getElementById('table-number').value;
+            if (!table || table < 1) {
+                alert('Пожалуйста, укажите номер столика.');
+                return;
+            }
+            document.getElementById('success-msg').style.display = 'block';
+            document.querySelector('.btn-order').disabled = true;
+            document.querySelector('.btn-order').textContent = 'Заказ оформлен';
+        }
+    </script>
+</body>
+</html>
